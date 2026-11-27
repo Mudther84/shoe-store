@@ -1,0 +1,55 @@
+'use client'
+
+import { useState, type FormEvent } from 'react'
+import Link from 'next/link'
+import { ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react'
+
+type AuthMode = 'login' | 'register'
+
+function Wordmark() {
+  return <Link href="/" aria-label="goodform home" className="inline-flex items-center gap-2.5 font-bold tracking-[-.06em] text-[#20211e]"><span className="grid size-8 place-items-center rounded-full bg-[#3159e8] text-[15px] font-black text-white">g</span><span className="text-[22px]">goodform<span className="text-[#3159e8]">.</span></span></Link>
+}
+
+export function AuthPage({ mode }: { mode: AuthMode }) {
+  const isRegister = mode === 'register'
+  const [passwordVisible, setPasswordVisible] = useState(false)
+  const [notice, setNotice] = useState('')
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    if (isRegister && formData.get('password') !== formData.get('confirmPassword')) {
+      setNotice('Those passwords do not match. Please check them and try again.')
+      return
+    }
+    setNotice(isRegister
+      ? 'Front-end preview only — account creation is not connected yet.'
+      : 'Front-end preview only — sign-in is not connected yet.')
+  }
+
+  const inputClass = 'mt-2 w-full rounded-[3px] border border-[#e1dfd8] bg-white px-4 py-3.5 text-sm text-[#20211e] outline-none transition placeholder:text-[#a1a198] focus:border-[#3159e8] focus:ring-2 focus:ring-[#3159e8]/10'
+
+  return <main className="min-h-screen bg-[#fbfaf7] text-[#20211e] md:grid md:grid-cols-2">
+    <section className="flex min-h-screen flex-col px-6 py-6 sm:px-10 md:px-12 lg:px-[12%]">
+      <header className="flex items-center justify-between"><Wordmark /><Link href="/" className="flex items-center gap-1.5 text-xs font-medium text-[#6f7068] transition hover:text-[#3159e8]"><ArrowLeft size={14} /> Back to shop</Link></header>
+      <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-12">
+        <p className="text-[10px] font-bold tracking-[.18em] text-[#777970]">{isRegister ? 'A GOOD FIT STARTS HERE' : 'GOOD TO SEE YOU AGAIN'}</p>
+        <h1 className="mt-3 text-[40px] font-medium leading-[1.05] tracking-[-.06em]">{isRegister ? 'Make yourself at home.' : 'Welcome back.'}</h1>
+        <p className="mt-3 text-sm leading-6 text-[#71726b]">{isRegister ? 'Create an account for easier checkouts and a little more goodform.' : 'Sign in to pick up right where you left off.'}</p>
+        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+          {isRegister && <label className="block text-xs font-semibold">Your name<input name="name" autoComplete="name" required maxLength={80} className={inputClass} placeholder="The name your friends use" /></label>}
+          <label className="block text-xs font-semibold">Email address<input name="email" type="email" autoComplete="email" required className={inputClass} placeholder="you@example.com" /></label>
+          <label className="block text-xs font-semibold">Password<span className="relative mt-2 block"><input name="password" type={passwordVisible ? 'text' : 'password'} autoComplete={isRegister ? 'new-password' : 'current-password'} minLength={8} required className={`${inputClass} mt-0 pr-12`} placeholder={isRegister ? 'At least 8 characters' : 'Your password'} /><button type="button" onClick={() => setPasswordVisible((visible) => !visible)} aria-label={passwordVisible ? 'Hide password' : 'Show password'} className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-[#777970] hover:text-[#20211e]">{passwordVisible ? <EyeOff size={17} /> : <Eye size={17} />}</button></span></label>
+          {isRegister && <label className="block text-xs font-semibold">Confirm password<input name="confirmPassword" type={passwordVisible ? 'text' : 'password'} autoComplete="new-password" minLength={8} required className={inputClass} placeholder="One more time" /></label>}
+          {!isRegister && <div className="flex items-center justify-between gap-3"><label className="flex items-center gap-2 text-xs text-[#71726b]"><input type="checkbox" className="size-4 accent-[#3159e8]" /> Keep me signed in</label><span className="text-xs text-[#777970]">Forgot password?</span></div>}
+          <button type="submit" className="flex w-full items-center justify-center gap-2 bg-[#20211e] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#3159e8]">{isRegister ? 'Create account' : 'Sign in'} <ArrowRight size={15} /></button>
+          {notice && <p role="status" className="border border-[#dce2f7] bg-[#f1f4ff] px-4 py-3 text-xs leading-5 text-[#334a9c]">{notice}</p>}
+        </form>
+        <p className="mt-7 text-center text-sm text-[#71726b]">{isRegister ? 'Already have an account?' : 'New around here?'}{' '}<Link href={isRegister ? '/login' : '/register'} className="font-semibold text-[#20211e] underline decoration-[#bbbcb3] underline-offset-4 hover:text-[#3159e8]">{isRegister ? 'Sign in' : 'Create an account'}</Link></p>
+        <p className="mt-7 text-center text-[10px] leading-5 text-[#92938b]">By continuing, you agree to be kind to your feet. Our Terms and Privacy Policy will be available when accounts are connected.</p>
+      </div>
+      <footer className="text-[10px] tracking-[.1em] text-[#888980]">GOOD SHOES. BETTER DAYS. © GOODFORM 2026</footer>
+    </section>
+    <aside className="relative hidden min-h-screen overflow-hidden bg-[#e8e6de] md:block"><img src="/shoe-editorial.png" alt="A cobalt and white sneaker in the goodform studio" className="absolute inset-0 size-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-[#171812]/65 via-transparent to-[#171812]/10" /><div className="absolute left-10 top-8"><Wordmark /></div><div className="absolute bottom-12 left-10 right-10 text-white lg:bottom-16 lg:left-14 lg:right-14"><p className="text-[10px] font-bold tracking-[.19em] text-white/80">A LITTLE MORE ROOM TO ROAM</p><p className="mt-3 max-w-[450px] font-serif text-[34px] italic leading-tight tracking-[-.035em] lg:text-[44px]">“The pair you reach for without even thinking.”</p><p className="mt-5 text-[10px] font-semibold tracking-[.15em] text-white/75">— THE GOODFORM WAY</p></div></aside>
+  </main>
+}
