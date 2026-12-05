@@ -1,0 +1,12 @@
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
+import App from './App'
+import './app/globals.css'
+
+createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+    {import.meta.env.PROD && <Analytics />}
+  </React.StrictMode>,
+)

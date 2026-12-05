@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState, type FormEvent } from 'react'
-import Link from 'next/link'
+import { Link } from 'react-router-dom'
 import { ArrowLeft, Boxes, LayoutDashboard, Pencil, Plus, Search, ShieldAlert, Trash2, X } from 'lucide-react'
 import { categories, starterProducts, type Product } from '@/lib/products'
 
@@ -20,7 +20,7 @@ const emptyDraft: ProductDraft = {
 }
 
 function Wordmark() {
-  return <Link href="/" aria-label="Goodform home" className="inline-flex items-center gap-2.5 font-bold tracking-[-.06em] text-[#f4f7ff]"><span className="grid size-8 place-items-center rounded-full bg-[#3159e8] text-[15px] font-black text-white">g</span><span className="text-[22px]">goodform<span className="text-[#3159e8]">.</span></span></Link>
+  return <Link to="/" aria-label="Goodform home" className="inline-flex items-center gap-2.5 font-bold tracking-[-.06em] text-[#f4f7ff]"><span className="grid size-8 place-items-center rounded-full bg-[#3159e8] text-[15px] font-black text-white">g</span><span className="text-[22px]">goodform<span className="text-[#3159e8]">.</span></span></Link>
 }
 
 export function AdminProducts() {
@@ -75,7 +75,7 @@ export function AdminProducts() {
   return <div className="min-h-screen bg-[#080b12] text-[#f4f7ff]">
     <header className="flex h-[72px] items-center justify-between border-b border-[#29364f] px-5 sm:px-8">
       <Wordmark />
-      <div className="flex items-center gap-4"><span className="hidden rounded-full border border-[#3159e8]/40 bg-[#152340] px-3 py-1.5 text-[10px] font-bold tracking-[.12em] text-[#cbd8ff] sm:inline-flex">ADMIN DEMO</span><Link href="/" className="inline-flex items-center gap-2 text-xs font-medium text-[#a7b4ca] transition hover:text-white"><ArrowLeft size={15} /> Back to shop</Link></div>
+      <div className="flex items-center gap-4"><span className="hidden rounded-full border border-[#3159e8]/40 bg-[#152340] px-3 py-1.5 text-[10px] font-bold tracking-[.12em] text-[#cbd8ff] sm:inline-flex">ADMIN DEMO</span><Link to="/" className="inline-flex items-center gap-2 text-xs font-medium text-[#a7b4ca] transition hover:text-white"><ArrowLeft size={15} /> Back to shop</Link></div>
     </header>
 
     <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[230px_minmax(0,1fr)]">

@@ -1,11 +1,11 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import Link from 'next/link'
+import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 
 function Wordmark() {
-  return <Link href="/" aria-label="Goodform home" className="inline-flex items-center gap-2.5 font-bold tracking-[-.06em] text-[#f4f7ff]"><span className="grid size-8 place-items-center rounded-full bg-[#3159e8] text-[15px] font-black text-white">g</span><span className="text-[22px]">goodform<span className="text-[#3159e8]">.</span></span></Link>
+  return <Link to="/" aria-label="Goodform home" className="inline-flex items-center gap-2.5 font-bold tracking-[-.06em] text-[#f4f7ff]"><span className="grid size-8 place-items-center rounded-full bg-[#3159e8] text-[15px] font-black text-white">g</span><span className="text-[22px]">goodform<span className="text-[#3159e8]">.</span></span></Link>
 }
 
 export function ForgotPasswordPage() {
@@ -21,7 +21,7 @@ export function ForgotPasswordPage() {
 
   return <main className="min-h-screen bg-[#080b12] text-[#f4f7ff] md:grid md:grid-cols-2">
     <section className="flex min-h-screen flex-col px-6 py-6 sm:px-10 md:px-12 lg:px-[12%]">
-      <header className="flex items-center justify-between"><Wordmark /><Link href="/login" className="flex items-center gap-1.5 text-xs font-medium text-[#a7b4ca] transition hover:text-[#3159e8]"><ArrowLeft size={14} /> Back to sign in</Link></header>
+      <header className="flex items-center justify-between"><Wordmark /><Link to="/login" className="flex items-center gap-1.5 text-xs font-medium text-[#a7b4ca] transition hover:text-[#3159e8]"><ArrowLeft size={14} /> Back to sign in</Link></header>
       <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-12">
         {!submitted ? <>
           <p className="text-[10px] font-bold tracking-[.18em] text-[#a7b4ca]">A FRESH START</p>
@@ -36,7 +36,7 @@ export function ForgotPasswordPage() {
           <h1 className="mt-5 text-2xl font-semibold tracking-[-.04em]">Request received.</h1>
           <p className="mt-3 text-sm leading-6 text-[#c1cbe0]">This front-end demo doesn&apos;t send password reset emails yet. Connect an authentication service to deliver a secure reset link to {email}.</p>
         </div>}
-        <p className="mt-7 text-center text-sm text-[#a7b4ca]">Remembered it? <Link href="/login" className="font-semibold text-[#f4f7ff] underline decoration-[#526582] underline-offset-4 hover:text-[#3159e8]">Sign in</Link></p>
+        <p className="mt-7 text-center text-sm text-[#a7b4ca]">Remembered it? <Link to="/login" className="font-semibold text-[#f4f7ff] underline decoration-[#526582] underline-offset-4 hover:text-[#3159e8]">Sign in</Link></p>
       </div>
       <footer className="text-[10px] tracking-[.1em] text-[#a7b4ca]">GOOD SHOES. BETTER DAYS. © GOODFORM 2026</footer>
     </section>
