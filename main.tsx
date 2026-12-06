@@ -7,6 +7,6 @@ import './app/globals.css'
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <App />
-    {import.meta.env.PROD && <Analytics />}
+    {process.env.NODE_ENV === 'production' && <Analytics />}
   </React.StrictMode>,
 )

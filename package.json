@@ -5,9 +5,9 @@
   "type": "module",
   "packageManager": "pnpm@12.3.4",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build",
-    "start": "vite preview --host 0.0.0.0 --port 3000"
+    "dev": "webpack serve --mode development",
+    "build": "tsc --noEmit && webpack --mode production",
+    "start": "webpack serve --mode development"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -27,10 +27,18 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@vitejs/plugin-react": "^6.3.1",
+    "copy-webpack-plugin": "^14.0.0",
+    "css-loader": "^7.1.5",
+    "html-webpack-plugin": "^5.6.8",
+    "mini-css-extract-plugin": "^2.10.2",
     "postcss": "^8.5",
+    "postcss-loader": "^8.2.2",
+    "style-loader": "^4.0.0",
     "tailwindcss": "^4.3.3",
+    "ts-loader": "^9.6.2",
     "typescript": "5.7.3",
-    "vite": "^8.4.1"
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^6.1.0"
   }
 }

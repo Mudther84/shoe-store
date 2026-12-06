@@ -3,7 +3,7 @@
 # dependencies
 /node_modules
 
-# Vite
+# Bundled output
 /dist/
 
 # production
