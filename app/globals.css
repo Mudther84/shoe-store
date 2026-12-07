@@ -184,4 +184,18 @@
   .product-card:is(:hover, :focus-within, :active) .product-card-image {
     transform: scale(1.06);
   }
+
+  .hero-shoe-stage {
+    perspective: 1200px;
+  }
+
+  .hero-shoe-image {
+    backface-visibility: hidden;
+    transform-origin: center;
+    transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .hero-shoe-stage:is(:hover, :focus-within, :active) .hero-shoe-image {
+    transform: rotateX(6deg) rotateY(-7deg) translateZ(24px) scale(1.08);
+  }
 }
