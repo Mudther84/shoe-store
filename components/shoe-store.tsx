@@ -19,9 +19,9 @@ function Brand({ dark = false }: { dark?: boolean }) {
 }
 
 function ProductCard({ product, onAdd }: { product: Product; onAdd: () => void }) {
-  return <article className="group min-w-0">
-    <div className="relative aspect-[.93] overflow-hidden rounded-[5px] bg-[#131d31]">
-      <img src={product.image} alt={`${product.name} sneakers in ${product.color}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+  return <article className="product-card group min-w-0">
+    <div className="product-card-media relative aspect-[.93] overflow-hidden rounded-[5px] bg-[#131d31]">
+      <img src={product.image} alt={`${product.name} sneakers in ${product.color}`} className="product-card-image h-full w-full object-cover" />
       {product.badge && <span className="absolute left-3 top-3 bg-[#111a2b]/90 px-2.5 py-1.5 text-[9px] font-bold tracking-[.14em]">{product.badge}</span>}
       <button onClick={onAdd} aria-label={`Add ${product.name} to bag`} className="absolute bottom-3 right-3 grid size-10 translate-y-2 place-items-center rounded-full bg-[#111a2b] text-[#f4f7ff] opacity-0 shadow-sm transition group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100"><Plus size={18} /></button>
     </div>

@@ -161,3 +161,27 @@
     @apply bg-background text-foreground;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-card {
+    perspective: 1200px;
+  }
+
+  .product-card-media {
+    transform-style: preserve-3d;
+    transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .product-card-image {
+    backface-visibility: hidden;
+    transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .product-card:is(:hover, :focus-within, :active) .product-card-media {
+    transform: rotateX(8deg) rotateY(-8deg) translateZ(10px);
+  }
+
+  .product-card:is(:hover, :focus-within, :active) .product-card-image {
+    transform: scale(1.06);
+  }
+}
